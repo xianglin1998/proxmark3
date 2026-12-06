@@ -509,7 +509,7 @@ void SmartCardRaw(const smart_card_raw_t *p) {
 
         if (res == false) {
             if (g_dbglevel > 3) {
-                DbpString(I2C_ERROR);
+                DbpString("SC: transport error");
             }
             reply_ng(CMD_SMART_RAW, PM3_ESOFT, NULL, 0);
             goto OUT;
@@ -578,7 +578,7 @@ void SmartCardPPS(const smart_card_pps_t *p) {
     uint8_t resp[3] = {0};
     if (SmartCard_HwPPS(req, reqlen, resp, SIM_WAIT_DELAY) == false) {
         if (g_dbglevel > DBG_DEBUG) {
-            DbpString(I2C_ERROR);
+            DbpString("SC: transport error");
         }
         reply_ng(CMD_SMART_PPS, PM3_ESOFT, NULL, 0);
         goto out;
@@ -699,7 +699,7 @@ static void SmartCardDirectSend(uint8_t prepend, const smart_card_raw_t *p, uint
 
         if (res == false) {
             if (g_dbglevel > 3) {
-                Dbprintf("SmartCardDirectSend: I2C_BufferWrite failed");
+                Dbprintf("SmartCardDirectSend: send failed");
             }
             goto OUT;
         }
