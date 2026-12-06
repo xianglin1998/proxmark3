@@ -252,6 +252,18 @@ ifneq (,$(PLATFORM_EXTRAS_TMP))
 endif
 
 # Proxmark5 specific support
+# The smartcard adapter and the CEP adapter share PA4-7/PA9/PA11/PA12, so one
+# image can own SPI1/USART1 for only one of them. The smartcard transport
+# takes the port; a smartcard build therefore drops CEP.
+ifeq ($(PLATFORM),PM5)
+    ifneq (,$(findstring WITH_SMARTCARD,$(PLATFORM_DEFS)))
+        ifneq ($(SKIP_CEP),1)
+            $(info PM5 smartcard build: CEP disabled (shared inter-USB pins))
+        endif
+        SKIP_CEP := 1
+    endif
+endif
+
 ifeq ($(SKIP_CEP),1)
     ifneq ($(PLATFORM),PM5)
         $(error SKIP_CEP token is only valid on PLATFORM=PM5)

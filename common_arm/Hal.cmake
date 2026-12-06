@@ -147,6 +147,16 @@ if (PLATFORM_EXTRAS_TMP)
 endif ()
 
 # Proxmark5 specific support
+# The smartcard adapter and the CEP adapter share PA4-7/PA9/PA11/PA12, so one
+# image can own SPI1/USART1 for only one of them. The smartcard transport
+# takes the port; a smartcard build therefore drops CEP.
+if (PLATFORM STREQUAL "PM5" AND "${PLATFORM_DEFS}" MATCHES "WITH_SMARTCARD")
+    if (NOT SKIP_CEP)
+        message(STATUS "PM5 smartcard build: CEP disabled (shared inter-USB pins)")
+    endif ()
+    set(SKIP_CEP TRUE)
+endif ()
+
 if (SKIP_CEP)
     if (NOT PLATFORM STREQUAL "PM5")
         message(FATAL_ERROR "SKIP_CEP token is only valid on PLATFORM=PM5")
